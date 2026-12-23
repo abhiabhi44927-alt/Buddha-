@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buddha Dental Clinic | बुद्ध डेन्टल क्लीनिक - Dr. Upendra Kumar</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Noto Sans Devanagari for crisp Hindi rendering -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans Devanagari', 'sans-serif'],
+                    },
+                    colors: {
+                        clinic: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            200: '#99f6e4',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            800: '#115e59',
+                            900: '#134e4a',
+                        }
+                    }
+                }
+            }
+        }
+
+        // Prevent flash of wrong theme on page load
+        if (localStorage.getItem('theme') === 'dark') {
+            document.documentElement.classList.add('dark');
+        }
+    </script>
+    <style>
+        /* Language display rules controlled by body data-lang attribute */
+        body[data-lang="en"] .lang-hi { display: none !important; }
+        body[data-lang="hi"] .lang-en { display: none !important; }
+        body[data-lang="both"] .lang-inline-sep { display: inline; }
+        body:not([data-lang="both"]) .lang-inline-sep { display: none !important; }
+
+        .service-card:hover .service-icon-wrap {
+            transform: translateY(-4px) scale(1.05);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 font-sans antialiased transition-colors duration-300" data-lang="both">
+
+    <!-- Top Info Bar -->
+    <div class="bg-clinic-900 dark:bg-slate-900 text-clinic-50 text-xs sm:text-sm py-2 px-4 border-b border-transparent dark:border-slate-800">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-4">
+                <span class="flex items-center gap-1.5">
+                    <i class="fa-regular fa-clock text-clinic-200"></i>
+                    <span class="lang-en">8:00 AM - 8:00 PM (Daily)</span>
+                    <span class="lang-inline-sep opacity-60">|</span>
+                    <span class="lang-hi">सुबह 8 बजे से रात 8 बजे तक</span>
+                </span>
+                <span class="hidden md:flex items-center gap-1.5">
+                    <i class="fa-solid fa-location-dot text-clinic-200"></i>
+                    <span class="lang-en">Jahari Road, Mihinpurwa, Bahraich (U.P.)</span>
+                    <span class="lang-inline-sep opacity-60">|</span>
+                    <span class="lang-hi">जहारी रोड, मिहींपुरवा, बहराइच</span>
+                </span>
+            </div>
+            <a href="tel:+919335712945" class="flex items-center gap-1.5 font-semibold text-white hover:text-clinic-200 transition">
+                <i class="fa-solid fa-phone text-clinic-200"></i> +91 9335712945
+            </a>
+        </div>
+    </div>
+
+    <!-- Sticky Navigation Bar -->
+    <header class="sticky top-0 z-50 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md shadow-sm border-b border-slate-100 dark:border-slate-800 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-clinic-500 to-sky-600 flex items-center justify-center text-white shadow-md group-hover:shadow-lg transition">
+                        <i class="fa-solid fa-tooth text-2xl"></i>
+                    </div>
+                    <div class="leading-tight">
+                        <span class="block text-lg sm:text-xl font-bold text-slate-900 dark:text-white tracking-tight lang-en">Buddha Dental Clinic</span>
+                        <span class="block text-sm sm:text-base font-bold text-clinic-700 dark:text-clinic-200 lang-hi">बुद्ध डेन्टल क्लीनिक</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Nav Links -->
+                <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+                    <a href="#home" class="hover:text-clinic-600 dark:hover:text-clinic-200 transition">
+                        <span class="lang-en">Home</span>
+                        <span class="lang-inline-sep">/</span>
+                        <span class="lang-hi">होम</span>
+                    </a>
+                    <a href="#doctor" class="hover:text-clinic-600 dark:hover:text-clinic-200 transition">
+                        <span class="lang-en">Doctor</span>
+                        <span class="lang-inline-sep">/</span>
+                        <span class="lang-hi">डॉक्टर</span>
+                    </a>
+                    <a href="#services" class="hover:text-clinic-600 dark:hover:text-clinic-200 transition">
+                        <span class="lang-en">Services</span>
+                        <span class="lang-inline-sep">/</span>
+                        <span class="lang-hi">सुविधाएँ</span>
+                    </a>
+                    <a href="#contact" class="hover:text-clinic-600 dark:hover:text-clinic-200 transition">
+                        <span class="lang-en">Contact</span>
+                        <span class="lang-inline-sep">/</span>
+                        <span class="lang-hi">संपर्क</span>
+                    </a>
+                </nav>
+
+                <!-- Right Controls: Theme Toggle, Language Toggle & Book Button -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Dark / Light Mode Toggle Button -->
+                    <button id="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Toggle Dark and Light Mode" title="Toggle Dark / Light Mode"
+                        class="inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-amber-400 hover:bg-slate-200 dark:hover:bg-slate-700 shadow-sm transition">
+                        <i id="theme-icon" class="fa-solid fa-moon text-base"></i>
+                    </button>
+
+                    <!-- Prominent Bilingual Translate Toggle -->
+                    <div class="flex items-center bg-clinic-50 dark:bg-slate-800 p-1 rounded-xl border border-clinic-200 dark:border-slate-700 text-xs font-bold shadow-sm" role="group" aria-label="Language Switcher">
+                        <span class="hidden sm:inline-flex items-center gap-1 text-clinic-700 dark:text-clinic-200 pl-2 pr-1">
+                            <i class="fa-solid fa-language text-base"></i>
+                        </span>
+                        <button onclick="setLanguage('both')" data-btn-lang="both" class="lang-btn px-2.5 py-1.5 rounded-lg bg-clinic-600 text-white shadow-sm transition">Both</button>
+                        <button onclick="setLanguage('en')" data-btn-lang="en" class="lang-btn px-2.5 py-1.5 rounded-lg text-slate-700 dark:text-slate-300 hover:text-clinic-700 dark:hover:text-white transition">English</button>
+                        <button onclick="setLanguage('hi')" data-btn-lang="hi" class="lang-btn px-2.5 py-1.5 rounded-lg text-slate-700 dark:text-slate-300 hover:text-clinic-700 dark:hover:text-white transition">हिंदी</button>
+                    </div>
+
+                    <a href="#appointment" class="hidden sm:inline-flex items-center gap-2 bg-clinic-600 hover:bg-clinic-700 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm hover:shadow transition">
+                        <i class="fa-regular fa-calendar-check"></i>
+                        <span class="lang-en">Book Appointment</span>
+                        <span class="lang-hi hidden md:inline">अपॉइंटमेंट</span>
+                    </a>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition" aria-label="Toggle Menu">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white dark:bg-slate-900 border-t border-slate-100 dark:border-slate-800 px-4 pt-3 pb-5 space-y-2 shadow-lg">
+            <a href="#home" class="block px-4 py-2.5 rounded-xl hover:bg-clinic-50 dark:hover:bg-slate-800 font-medium text-slate-700 dark:text-slate-200">
+                <span class="lang-en">Home</span> <span class="lang-inline-sep">/</span> <span class="lang-hi">होम</span>
+            </a>
+            <a href="#doctor" class="block px-4 py-2.5 rounded-xl hover:bg-clinic-50 dark:hover:bg-slate-800 font-medium text-slate-700 dark:text-slate-200">
+                <span class="lang-en">About Doctor</span> <span class="lang-inline-sep">/</span> <span class="lang-hi">डॉक्टर परिचय</span>
+            </a>
+            <a href="#services" class="block px-4 py-2.5 rounded-xl hover:bg-clinic-50 dark:hover:bg-slate-800 font-medium text-slate-700 dark:text-slate-200">
+                <span class="lang-en">Dental Services</span> <span class="lang-inline-sep">/</span> <span class="lang-hi">सुविधाएँ</span>
+            </a>
+            <a href="#contact" class="block px-4 py-2.5 rounded-xl hover:bg-clinic-50 dark:hover:bg-slate-800 font-medium text-slate-700 dark:text-slate-200">
+                <span class="lang-en">Timing & Contact</span> <span class="lang-inline-sep">/</span> <span class="lang-hi">समय व संपर्क</span>
+            </a>
+            <a href="#appointment" class="block text-center mt-2 bg-clinic-600 text-white font-semibold px-4 py-3 rounded-xl shadow">
+                <span class="lang-en">Book Appointment</span> <span class="lang-inline-sep">/</span> <span class="lang-hi">अपॉइंटमेंट बुक करें</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative overflow-hidden bg-gradient-to-br from-clinic-50 via-white to-sky-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 pt-10 pb-16 sm:pt-16 sm:pb-24 transition-colors duration-300">
+        <div class="absolute top-0 right-0 -mr-24 -mt-24 w-96 h-96 rounded-full bg-clinic-100/60 dark:bg-clinic-900/20 blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 -ml-24 -mb-24 w-96 h-96 rounded-full bg-sky-100/60 dark:bg-sky-900/20 blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <!-- Left Text -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 bg-white dark:bg-slate-800 border border-clinic-200 dark:border-slate-700 text-clinic-800 dark:text-clinic-200 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold shadow-sm">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span class="lang-en">Open Daily: 8:00 AM – 8:00 PM</span>
+                        <span class="lang-inline-sep">|</span>
+                        <span class="lang-hi">प्रतिदिन खुला: सुबह 8 बजे से रात 8 बजे तक</span>
+                    </div>
+
+                    <div class="space-y-2">
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-tight lang-en">
+                            Buddha Dental Clinic
+                        </h1>
+                        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-clinic-700 dark:text-clinic-200 leading-tight lang-hi">
+                            बुद्ध डेन्टल क्लीनिक
+                        </h2>
+                    </div>
+
+                    <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        <span class="lang-en block mb-1">Advanced, painless, and affordable dental care by <strong class="dark:text-white">Dr. Upendra Kumar</strong> (B.D.S. Lucknow) in Mihinpurwa, Bahraich.</span>
+                        <span class="lang-hi block text-slate-700 dark:text-slate-200 font-medium"><strong class="dark:text-white">डा० उपेन्द्र कुमार</strong> (बी०डी०एस० लखनऊ) द्वारा मिहींपुरवा, बहराइच में आधुनिक, दर्द-रहित और विश्वसनीय दन्त चिकित्सा।</span>
+                    </p>
+
+                    <!-- Location Badge -->
+                    <div class="flex items-start sm:items-center justify-center lg:justify-start gap-2 text-sm text-slate-700 dark:text-slate-200 bg-white/80 dark:bg-slate-800/80 p-3 rounded-2xl border border-slate-200/70 dark:border-slate-700 max-w-xl mx-auto lg:mx-0">
+                        <i class="fa-solid fa-location-dot text-clinic-600 dark:text-clinic-200 text-lg mt-0.5 sm:mt-0"></i>
+                        <div class="text-left">
+                            <span class="lang-en block font-medium">Jahari Road, Mihinpurwa, Bahraich, Uttar Pradesh, India</span>
+                            <span class="lang-hi block text-slate-600 dark:text-slate-300">जहारी रोड, मिहींपुरवा, बहराइच, उत्तर प्रदेश, भारत</span>
+                        </div>
+                    </div>
+
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-2">
+                        <a href="#appointment" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-clinic-600 hover:bg-clinic-700 text-white font-semibold px-7 py-3.5 rounded-2xl shadow-lg shadow-clinic-600/20 hover:shadow-xl transition">
+                            <i class="fa-regular fa-calendar-check"></i>
+                            <span class="lang-en">Book Appointment</span>
+                            <span class="lang-inline-sep">/</span>
+                            <span class="lang-hi">अपॉइंटमेंट बुक करें</span>
+                        </a>
+                        <a href="tel:+919335712945" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-800 dark:text-white border border-slate-300 dark:border-slate-700 font-semibold px-7 py-3.5 rounded-2xl shadow-sm transition">
+                            <i class="fa-solid fa-phone text-clinic-600 dark:text-clinic-200"></i>
+                            <span>9335712945</span>
+                        </a>
+                        <a href="https://wa.me/919335712945?text=Hello%20Buddha%20Dental%20Clinic,%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-6 py-3.5 rounded-2xl shadow-sm transition">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                            <span>WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Hero Illustration Card -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 shadow-xl shadow-slate-200/70 dark:shadow-slate-950/80 border border-slate-100 dark:border-slate-800 relative transition-colors duration-300">
+                        <div class="w-full aspect-square max-w-xs mx-auto flex items-center justify-center bg-gradient-to-br from-clinic-50 to-sky-50 dark:from-slate-800 dark:to-slate-800/60 rounded-3xl p-6 mb-6">
+                            <!-- Clean Atomic Tooth SVG inspired by clinic branding -->
+                            <svg viewBox="0 0 220 220" class="w-full h-full drop-shadow-md" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="toothGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#ffffff"/>
+                                        <stop offset="100%" stop-color="#ccfbf1"/>
+                                    </linearGradient>
+                                    <linearGradient id="orbitGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop offset="0%" stop-color="#0d9488"/>
+                                        <stop offset="100%" stop-color="#0284c7"/>
+                                    </linearGradient>
+                                </defs>
+                                <!-- Orbital Rings -->
+                                <ellipse cx="110" cy="110" rx="92" ry="34" fill="none" stroke="url(#orbitGrad)" stroke-width="3.5" transform="rotate(-28 110 110)" opacity="0.65"/>
+                                <ellipse cx="110" cy="110" rx="92" ry="34" fill="none" stroke="url(#orbitGrad)" stroke-width="3.5" transform="rotate(32 110 110)" opacity="0.65"/>
+                                <circle cx="32" cy="148" r="6" fill="#0d9488"/>
+                                <circle cx="188" cy="72" r="6" fill="#0284c7"/>
+                                <!-- Tooth Shape -->
+                                <path d="M110 52 C92 40, 62 46, 62 82 C62 114, 76 124, 80 156 C82 174, 96 176, 101 154 C104 140, 106 130, 110 130 C114 130, 116 140, 119 154 C124 176, 138 174, 140 156 C144 124, 158 114, 158 82 C158 46, 128 40, 110 52 Z" fill="url(#toothGrad)" stroke="#0f766e" stroke-width="4.5" stroke-linejoin="round"/>
+                                <!-- Sparkle -->
+                                <path d="M148 56 L151 64 L159 67 L151 70 L148 78 L145 70 L137 67 L145 64 Z" fill="#f59e0b"/>
+                            </svg>
+                        </div>
+                        <div class="grid grid-cols-3 gap-3 text-center">
+                            <div class="bg-slate-50 dark:bg-slate-800 rounded-2xl p-3 border border-slate-100 dark:border-slate-700">
+                                <p class="text-xl sm:text-2xl font-extrabold text-clinic-700 dark:text-clinic-200">10+</p>
+                                <p class="text-xs font-medium text-slate-600 dark:text-slate-300"><span class="lang-en">Services</span><span class="lang-hi block">सुविधाएँ</span></p>
+                            </div>
+                            <div class="bg-slate-50 dark:bg-slate-800 rounded-2xl p-3 border border-slate-100 dark:border-slate-700">
+                                <p class="text-xl sm:text-2xl font-extrabold text-clinic-700 dark:text-clinic-200">12 Hrs</p>
+                                <p class="text-xs font-medium text-slate-600 dark:text-slate-300"><span class="lang-en">Daily Open</span><span class="lang-hi block">प्रतिदिन खुला</span></p>
+                            </div>
+                            <div class="bg-slate-50 dark:bg-slate-800 rounded-2xl p-3 border border-slate-100 dark:border-slate-700">
+                                <p class="text-xl sm:text-2xl font-extrabold text-clinic-700 dark:text-clinic-200">100%</p>
+                                <p class="text-xs font-medium text-slate-600 dark:text-slate-300"><span class="lang-en">Care</span><span class="lang-hi block">सुरक्षित</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Doctor Section -->
+    <section id="doctor" class="py-14 sm:py-20 bg-white dark:bg-slate-900 border-y border-slate-100 dark:border-slate-800 transition-colors duration-300">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-gradient-to-r from-clinic-800 to-sky-900 rounded-3xl p-6 sm:p-10 text-white shadow-xl flex flex-col md:flex-row items-center gap-8">
+                <!-- Doctor Avatar Illustration -->
+                <div class="w-32 h-32 sm:w-40 sm:h-40 shrink-0 rounded-3xl bg-white/10 border-2 border-white/25 flex items-center justify-center shadow-inner">
+                    <i class="fa-solid fa-user-doctor text-6xl sm:text-7xl text-clinic-100"></i>
+                </div>
+                <div class="flex-1 text-center md:text-left space-y-3">
+                    <span class="inline-block bg-clinic-500/30 border border-clinic-300/40 text-clinic-100 text-xs font-semibold px-3.5 py-1 rounded-full uppercase tracking-wider">
+                        <span class="lang-en">Chief Dental Surgeon</span>
+                        <span class="lang-inline-sep">•</span>
+                        <span class="lang-hi">मुख्य दन्त चिकित्सक</span>
+                    </span>
+                    <div>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold lang-en">Dr. Upendra Kumar</h2>
+                        <h3 class="text-2xl sm:text-3xl font-bold text-clinic-100 lang-hi">डा० उपेन्द्र कुमार</h3>
+                    </div>
+                    <div class="space-y-1 text-clinic-50 text-base sm:text-lg">
+                        <p>
+                            <span class="lang-en font-semibold">B.D.S. Lucknow</span>
+                            <span class="lang-inline-sep opacity-60 mx-1">|</span>
+                            <span class="lang-hi font-semibold">बी०डी०एस० लखनऊ</span>
+                        </p>
+                        <p class="text-clinic-100/90 text-sm sm:text-base">
+                            <span class="lang-en">Dental &amp; Oral Disease Specialist</span>
+                            <span class="lang-inline-sep opacity-60 mx-1">•</span>
+                            <span class="lang-hi">(दन्त एवं मुख रोग विशेषज्ञ)</span>
+                        </p>
+                    </div>
+                    <div class="pt-3 flex flex-wrap items-center justify-center md:justify-start gap-3">
+                        <a href="tel:+919335712945" class="inline-flex items-center gap-2 bg-white text-clinic-900 font-bold px-5 py-2.5 rounded-xl hover:bg-clinic-50 transition shadow">
+                            <i class="fa-solid fa-phone-volume text-clinic-600"></i>
+                            <span>Mo: 9335712945</span>
+                        </a>
+                        <a href="#appointment" class="inline-flex items-center gap-2 bg-clinic-500 hover:bg-clinic-400 text-white font-semibold px-5 py-2.5 rounded-xl transition border border-clinic-400/50">
+                            <i class="fa-regular fa-clock"></i>
+                            <span class="lang-en">8:00 AM – 8:00 PM</span>
+                            <span class="lang-hi">सुबह 8 - रात 8</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-16 sm:py-24 bg-slate-50 dark:bg-slate-950 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12 sm:mb-16 space-y-3">
+                <span class="inline-block bg-clinic-100 dark:bg-clinic-900/60 text-clinic-800 dark:text-clinic-200 text-xs font-bold px-3.5 py-1 rounded-full uppercase tracking-wider">
+                    <span class="lang-en">Our Dental Facilities</span>
+                    <span class="lang-inline-sep">•</span>
+                    <span class="lang-hi">हमारी सुविधाएँ</span>
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">
+                    <span class="lang-en block">Complete Dental Care Services</span>
+                    <span class="lang-hi block text-clinic-700 dark:text-clinic-200 mt-1">संपूर्ण दन्त चिकित्सा सेवाएँ</span>
+                </h2>
+                <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base">
+                    <span class="lang-en block">Comprehensive treatments using modern equipment for painless and lasting results.</span>
+                    <span class="lang-hi block">आधुनिक उपकरणों द्वारा दर्द-रहित, सुरक्षित एवं विश्वसनीय दाँतों का इलाज।</span>
+                </p>
+            </div>
+
+            <!-- Services Grid (Populated via JS for clean maintainability) -->
+            <div id="services-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                <!-- Cards inserted here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Appointment Booking Section -->
+    <section id="appointment" class="py-16 sm:py-24 bg-white dark:bg-slate-900 border-t border-slate-100 dark:border-slate-800 transition-colors duration-300">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-3xl p-6 sm:p-10 shadow-lg">
+                <div class="text-center mb-8 space-y-2">
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
+                        <span class="lang-en block">Book Your Appointment</span>
+                        <span class="lang-hi block text-clinic-700 dark:text-clinic-200">अपॉइंटमेंट बुक करें</span>
+                    </h2>
+                    <p class="text-sm text-slate-600 dark:text-slate-300">
+                        <span class="lang-en">Fill the form below and send your booking directly via WhatsApp.</span>
+                        <span class="lang-inline-sep">•</span>
+                        <span class="lang-hi">नीचे दिया गया फॉर्म भरें और सीधे WhatsApp पर बुकिंग भेजें।</span>
+                    </p>
+                </div>
+
+                <form id="booking-form" class="space-y-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="patient-name" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+                                <span class="lang-en">Patient Name</span>
+                                <span class="lang-inline-sep">/</span>
+                                <span class="lang-hi">मरीज़ का नाम</span> *
+                            </label>
+                            <input type="text" id="patient-name" required placeholder="e.g. Rajesh Kumar"
+                                class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:ring-2 focus:ring-clinic-500 focus:border-clinic-500 outline-none transition">
+                        </div>
+                        <div>
+                            <label for="patient-phone" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+                                <span class="lang-en">Mobile Number</span>
+                                <span class="lang-inline-sep">/</span>
+                                <span class="lang-hi">मोबाइल नंबर</span> *
+                            </label>
+                            <input type="tel" id="patient-phone" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number"
+                                class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:ring-2 focus:ring-clinic-500 focus:border-clinic-500 outline-none transition">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="service-select" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+                                <span class="lang-en">Select Service</span>
+                                <span class="lang-inline-sep">/</span>
+                                <span class="lang-hi">सुविधा चुनें</span> *
+                            </label>
+                            <select id="service-select" required
+                                class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:ring-2 focus:ring-clinic-500 focus:border-clinic-500 outline-none transition">
+                                <!-- Options populated by JS -->
+                            </select>
+                        </div>
+                        <div>
+                            <label for="preferred-date" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+                                <span class="lang-en">Preferred Date</span>
+                                <span class="lang-inline-sep">/</span>
+                                <span class="lang-hi">तारीख चुनें</span> *
+                            </label>
+                            <input type="date" id="preferred-date" required
+                                class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:ring-2 focus:ring-clinic-500 focus:border-clinic-500 outline-none transition">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="preferred-time" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+                            <span class="lang-en">Preferred Time Slot (8 AM - 8 PM)</span>
+                            <span class="lang-inline-sep">/</span>
+                            <span class="lang-hi">समय चुनें (सुबह 8 - रात 8)</span>
+                        </label>
+                        <select id="preferred-time"
+                            class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:ring-2 focus:ring-clinic-500 focus:border-clinic-500 outline-none transition">
+                            <option value="Morning (8:00 AM - 12:00 PM)">Morning (8:00 AM - 12:00 PM) / सुबह</option>
+                            <option value="Afternoon (12:00 PM - 4:00 PM)">Afternoon (12:00 PM - 4:00 PM) / दोपहर</option>
+                            <option value="Evening (4:00 PM - 8:00 PM)">Evening (4:00 PM - 8:00 PM) / शाम</option>
+                        </select>
+                    </div>
+
+                    <button type="submit"
+                        class="w-full bg-clinic-600 hover:bg-clinic-700 text-white font-bold py-4 rounded-2xl shadow-lg hover:shadow-xl transition flex items-center justify-center gap-2 text-base">
+                        <i class="fa-regular fa-paper-plane"></i>
+                        <span class="lang-en">Confirm Appointment</span>
+                        <span class="lang-inline-sep">/</span>
+                        <span class="lang-hi">अपॉइंटमेंट पक्का करें</span>
+                    </button>
+                </form>
+
+                <!-- Confirmation Box (No alert()) -->
+                <div id="booking-confirmation" class="hidden mt-6 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 rounded-2xl p-6 text-center space-y-4">
+                    <div class="w-12 h-12 rounded-full bg-emerald-100 dark:bg-emerald-900 text-emerald-600 dark:text-emerald-300 flex items-center justify-center mx-auto text-2xl">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-emerald-900 dark:text-emerald-200">
+                            <span class="lang-en">Appointment Request Ready!</span>
+                            <span class="lang-inline-sep">/</span>
+                            <span class="lang-hi">आपका अनुरोध तैयार है!</span>
+                        </h3>
+                        <p id="confirmation-details" class="text-sm text-emerald-800 dark:text-emerald-300 mt-1"></p>
+                    </div>
+                    <a id="whatsapp-booking-link" href="#" target="_blank" rel="noopener noreferrer"
+                        class="inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-3 rounded-xl shadow transition">
+                        <i class="fa-brands fa-whatsapp text-xl"></i>
+                        <span class="lang-en">Send on WhatsApp (9335712945)</span>
+                        <span class="lang-inline-sep">/</span>
+                        <span class="lang-hi">WhatsApp पर भेजें</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-slate-900 dark:bg-slate-950 text-slate-300 pt-14 pb-8 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-slate-800">
+                <!-- Clinic Info -->
+                <div class="space-y-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-clinic-600 flex items-center justify-center text-white">
+                            <i class="fa-solid fa-tooth text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-white">Buddha Dental Clinic</h3>
+                            <p class="text-sm text-clinic-200 font-semibold">बुद्ध डेन्टल क्लीनिक</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-400">
+                        Dr. Upendra Kumar (डा० उपेन्द्र कुमार)<br>
+                        B.D.S. Lucknow — Dental &amp; Oral Disease Specialist
+                    </p>
+                </div>
+
+                <!-- Address & Timing -->
+                <div class="space-y-3">
+                    <h4 class="text-white font-bold text-base">
+                        <span class="lang-en">Address &amp; Timing</span>
+                        <span class="lang-inline-sep">/</span>
+                        <span class="lang-hi">पता और समय</span>
+                    </h4>
+                    <p class="text-sm text-slate-400 flex items-start gap-2.5">
+                        <i class="fa-solid fa-location-dot text-clinic-400 mt-1"></i>
+                        <span>
+                            Jahari Road, Mihinpurwa, Bahraich, Uttar Pradesh, India<br>
+                            जहारी रोड, मिहींपुरवा, बहराइच, उत्तर प्रदेश, भारत
+                        </span>
+                    </p>
+                    <p class="text-sm text-slate-400 flex items-center gap-2.5">
+                        <i class="fa-regular fa-clock text-clinic-400"></i>
+                        <span>8:00 AM to 8:00 PM (सुबह 8 बजे से रात 8 बजे तक)</span>
+                    </p>
+                </div>
+
+                <!-- Quick Contact -->
+                <div class="space-y-3">
+                    <h4 class="text-white font-bold text-base">
+                        <span class="lang-en">Contact Us</span>
+                        <span class="lang-inline-sep">/</span>
+                        <span class="lang-hi">संपर्क करें</span>
+                    </h4>
+                    <div class="space-y-2">
+                        <a href="tel:+919335712945" class="flex items-center gap-2.5 text-white hover:text-clinic-200 font-semibold transition">
+                            <i class="fa-solid fa-phone text-clinic-400"></i> +91 9335712945
+                        </a>
+                        <a href="https://wa.me/919335712945" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-4 py-2 rounded-xl transition mt-1">
+                            <i class="fa-brands fa-whatsapp text-lg"></i> WhatsApp Chat
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-6 text-center text-xs text-slate-500">
+                &copy; 2026 Buddha Dental Clinic (बुद्ध डेन्टल क्लीनिक). All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Application Script -->
+    <script>
+        // Complete list of 10 dental services with unique inline SVG illustrations & bilingual content
+        const servicesData = [
+            {
+                id: 'rct',
+                titleEn: 'Root Canal Treatment (RCT)',
+                titleHi: 'रूट कैनाल ट्रिटमेंट (आर०सी०टी०)',
+                descEn: 'Painless treatment to save infected or damaged teeth by removing the damaged pulp and sealing it safely.',
+                descHi: 'संक्रमित या खराब दाँत को निकालने से बचाने के लिए दर्द-रहित आधुनिक इलाज।',
+                color: 'bg-teal-50 dark:bg-teal-950/60 text-teal-600 dark:text-teal-300 border-teal-100 dark:border-teal-800',
+                svg: `<svg viewBox="0 0 64 64" class="w-12 h-12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M32 10c-8-4-18 0-18 14 0 10 5 15 7 26 1 5 6 5 8-2 1-4 2-7 3-7s2 3 3 7c2 7 7 7 8 2 2-11 7-16 7-26 0-14-10-18-18-14z" fill="currentColor" fill-opacity="0.1"/>
+                    <path d="M32 18v18M26 24c0 6-3 14-3 22M38 24c0 6 3 14 3 22" stroke="#14b8a6"/>
+                    <circle cx="32" cy="18" r="2.5" fill="#14b8a6"/>
+                </svg>`
+            },
+            {
+                id: 'crown',
+                titleEn: 'Crown & Bridge (Fixed Teeth)',
+                titleHi: 'क्राउन एण्ड ब्रिज (फिक्सड् दाँत)',
+                descEn: 'Natural-looking permanent caps and bridges to restore missing or weak teeth.',
+                descHi: 'गायब या कमजोर दाँतों को मजबूत और प्राकृतिक रूप देने के लिए फिक्सड् दाँत व कैप।',
+                color: 'bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-300 border-sky-100 dark:border-sky-800',
+                svg: `<svg viewBox="0 0 64 64" class="w-12 h-12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 24l8 12 12-16 12 16 8-12v22H12V24z" fill="currentColor" fill-opacity="0.12"/>
+                    <path d="M12 46h40M20 52h24"/>
+                </svg>`
+            },
+            {
+                id: 'pyorrhea',
+                titleEn: 'Pyorrhea Treatment',
+                titleHi: 'पायरिया का विशेष इलाज',
+                descEn: 'Specialized gum care to cure chronic gum infections, bad breath, and loose teeth.',
+                descHi: 'मसूड़ों के संक्रमण, दुर्गन्ध और हिलते दाँतों को जड़ से ठीक करने का विशेष उपचार।',
+                color: 'bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-300 border-rose-100 dark:border-rose-800',
+                svg: `<svg viewBox="0 0 64 64" class="w-12 h-12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 36c6-8 12-8 18 0 6-8 12-8 18 0v14H14V36z" fill="currentColor" fill-opacity="0.15"/>
+                    <path d="M22 32V18a6 6 0 0 1 12 0v14M34 32V20a5 5 0 0 1 10 0v12"/>
+                    <path d="M32 10v4M26 12l2 2M38 12l-2 2"/>
+                </svg>`
+            },
+            {
+                id: 'scaling',
+                titleEn: 'Teeth Cleaning & Scaling',
+                titleHi: 'दाँतों की सफाई की सुविधा',
+                descEn: 'Professional ultrasonic scaling to remove plaque, tartar, and stains for a bright smile.',
+                descHi: 'दाँतों पर जमे पीलेपन, टार्टर और गंदगी को साफ कर चमकदार मुस्कान पाने की सुविधा।',
+                color: 'bg-cyan-50 dark:bg-cyan-950/60 text-cyan-600 dark:text-cyan-300 border-cyan-100 dark:border-cyan-800',
+                svg: `<svg viewBox="0 0 64 64" class="w-12 h-12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M32 16c-7-4-15 0-15 12 0 8 4 12 6 22 1 4 5 4 7-2l2-6 2 6c2 6 6 6 7 2 2-10 6-14 6-22 0-12-8-16-15-12z" fill="currentColor" fill-opacity="0.12"/>
+                    <path d="M48 12l2 4 4 2-4 2-2 4-2-4-4-2 4-2 2-4z" fill="#f59e0b" stroke="#f59e0b" stroke-width="1"/>
+                    <path d="M14 14l1.5 3 3 1.5-3 1.5L14 23l-1.5-3-3-1.5 3-1.5L14 14z" fill="#06b6d4" stroke="#06b6d4" stroke-width="1"/>
+                </svg>`
+            },
+            {
+                id: 'complete-denture',
+                titleEn: 'Complete Denture',
+                titleHi: 'कम्पलीट डेन्चर',
+                descEn: 'Comfortable full sets of custom-fitted artificial teeth for patients missing all teeth.',
+                descHi: 'सभी दाँत न होने पर प्राकृतिक दिखने और आरामदायक फिटिंग वाले पूरे नकली दाँत।',
+                color: 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-300 border-indigo-100 dark:border-indigo-800',
+                svg: `<svg viewBox="0 0 64 64" class="w-12 h-12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 30c0-10 9-16 20-16s20 6 20 16" fill="currentColor" fill-opacity="0.1"/>
+                    <path d="M12 30h40c0 12-9 18-20 18s-20-6-20-18z" fill="currentColor" fill-opacity="0.15"/>
+                    <path d="M22 30v14M32 30v17M42 30v14"/>
+                </svg>`
+            },
+            {
+                id: 'partial-denture',
+                titleEn: 'Partial Denture',
+                titleHi: 'पार्शियल डेन्चर',
+                descEn: 'Custom removable dentures to seamlessly replace a few missing teeth.',
+                descHi: 'कुछ दाँत निकल जाने पर खाली जगह भरने के लिए आरामदायक पार्शियल डेन्चर।',
+                color: 'bg-violet-50 dark:bg-violet-950/60 text-violet-600 dark:text-violet-300 border-violet-100 dark:border-violet-800',
+                svg: `<svg viewBox="0 0 64 64" class="w-12 h-12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="10" y="24" width="12" height="18" rx="4" fill="currentColor" fill-opacity="0.15"/>
+                    <rect x="26" y="24" width="12" height="18" rx="4" stroke-dasharray="4 3"/>
+                    <rect x="42" y="24" width="12" height="18" rx="4" fill="currentColor" fill-opacity="0.15"/>
+                    <path d="M16 42v6h32v-6"/>
+                </svg>`
+            },
+            {
+                id: 'cosmetic',
+                titleEn: 'Cosmetic Dentistry',
+                titleHi: 'दाँतों का कास्मेटिक इलाज',
+                descEn: 'Smile makeovers including teeth whitening, veneers, and gap closures.',
+                descHi: 'दाँतों की सुंदरता बढ़ाने, सफेद करने और गैप भरने के लिए आधुनिक कॉस्मेटिक इलाज।',
+                color: 'bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-300 border-amber-100 dark:border-amber-800',
+                svg: `<svg viewBox="0 0 64 64" class="w-12 h-12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M10 30c6 18 38 18 44 0" stroke="currentColor"/>
+                    <path d="M14 30h36c-2 10-10 14-18 14s-16-4-18-14z" fill="currentColor" fill-opacity="0.15"/>
+                    <path d="M32 10l2.5 5 5.5 2.5-5.5 2.5-2.5 5-2.5-5-5.5-2.5 5.5-2.5L32 10z" fill="#f59e0b" stroke="none"/>
+                </svg>`
+            },
+            {
+                id: 'xray',
+                titleEn: 'Dental X-Ray Facility',
+                titleHi: 'डेन्टल एक्स-रे की सुविधा',
+                descEn: 'Digital, low-radiation dental X-rays on-site for accurate and instant diagnosis.',
+                descHi: 'दाँतों की समस्याओं की सटीक और तुरंत जाँच के लिए क्लिनिक में डिजिटल एक्स-रे सुविधा।',
+                color: 'bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-300 border-blue-100 dark:border-blue-800',
+                svg: `<svg viewBox="0 0 64 64" class="w-12 h-12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="12" y="10" width="40" height="44" rx="6" fill="currentColor" fill-opacity="0.12"/>
+                    <path d="M32 18c-5-2-10 1-10 9 0 6 3 9 4 16 1 3 4 3 5-1l1-4 1 4c1 4 4 4 5 1 1-7 4-10 4-16 0-8-5-11-10-9z"/>
+                    <path d="M16 32h32" stroke-dasharray="3 3"/>
+                </svg>`
+            },
+            {
+                id: 'braces',
+                titleEn: 'Braces & Orthodontics',
+                titleHi: 'टेढ़े-मेढ़े दाँतों का विशेष इलाज',
+                descEn: 'Alignment solutions for crooked, crowded, or protruding teeth for a perfect bite.',
+                descHi: 'टेढ़े-मेढ़े और बाहर निकले दाँतों को सही आकार में लाने के लिए विशेष इलाज।',
+                color: 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-300 border-emerald-100 dark:border-emerald-800',
+                svg: `<svg viewBox="0 0 64 64" class="w-12 h-12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="8" y="20" width="48" height="24" rx="8" fill="currentColor" fill-opacity="0.1"/>
+                    <path d="M8 32h48"/>
+                    <rect x="16" y="28" width="8" height="8" rx="1.5" fill="currentColor"/>
+                    <rect x="28" y="28" width="8" height="8" rx="1.5" fill="currentColor"/>
+                    <rect x="40" y="28" width="8" height="8" rx="1.5" fill="currentColor"/>
+                </svg>`
+            },
+            {
+                id: 'bleeding',
+                titleEn: 'Bleeding Gums & Pus Treatment',
+                titleHi: 'दाँतों से खून, मवाद आने का इलाज',
+                descEn: 'Urgent and effective treatment to stop bleeding gums, swelling, and pus formation.',
+                descHi: 'मसूड़ों से खून आने, सूजन और मवाद की समस्या का प्रभावी और सुरक्षित उपचार।',
+                color: 'bg-red-50 dark:bg-red-950/60 text-red-600 dark:text-red-300 border-red-100 dark:border-red-800',
+                svg: `<svg viewBox="0 0 64 64" class="w-12 h-12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M32 10s16 18 16 30a16 16 0 0 1-32 0c0-12 16-30 16-30z" fill="currentColor" fill-opacity="0.15"/>
+                    <path d="M32 28v14M25 35h14" stroke-width="3"/>
+                </svg>`
+            }
+        ];
+
+        // Dark / Light Mode Toggle
+        function updateThemeIcon() {
+            const isDark = document.documentElement.classList.contains('dark');
+            const icon = document.getElementById('theme-icon');
+            if (icon) {
+                icon.className = isDark ? 'fa-solid fa-sun text-base' : 'fa-solid fa-moon text-base';
+            }
+        }
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            html.classList.toggle('dark');
+            localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+            updateThemeIcon();
+        }
+
+        // Populate Services Grid & Dropdown
+        function renderServices() {
+            const grid = document.getElementById('services-grid');
+            const select = document.getElementById('service-select');
+            if (!grid || !select) return;
+
+            grid.innerHTML = servicesData.map((service, idx) => `
+                <article class="service-card bg-white dark:bg-slate-900 rounded-3xl p-6 shadow-sm hover:shadow-xl border border-slate-100 dark:border-slate-800 hover:border-clinic-200 dark:hover:border-clinic-700 transition-all duration-300 flex flex-col">
+                    <div class="flex items-start justify-between mb-5">
+                        <div class="service-icon-wrap w-16 h-16 rounded-2xl border ${service.color} flex items-center justify-center transition-transform duration-300">
+                            ${service.svg}
+                        </div>
+                        <span class="text-xs font-bold text-slate-400 dark:text-slate-300 bg-slate-50 dark:bg-slate-800 px-2.5 py-1 rounded-full border border-slate-100 dark:border-slate-700">${String(idx + 1).padStart(2, '0')}</span>
+                    </div>
+                    <div class="space-y-1.5 mb-3">
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white leading-snug lang-en">${service.titleEn}</h3>
+                        <h4 class="text-base font-bold text-clinic-700 dark:text-clinic-200 leading-snug lang-hi">${service.titleHi}</h4>
+                    </div>
+                    <div class="space-y-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed flex-1">
+                        <p class="lang-en">${service.descEn}</p>
+                        <p class="lang-hi text-slate-700 dark:text-slate-200">${service.descHi}</p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800">
+                        <a href="#appointment" onclick="preselectService('${service.titleEn}')" class="inline-flex items-center gap-1.5 text-sm font-semibold text-clinic-600 dark:text-clinic-200 hover:text-clinic-800 dark:hover:text-white transition">
+                            <span class="lang-en">Book Consultation</span>
+                            <span class="lang-inline-sep">/</span>
+                            <span class="lang-hi">परामर्श लें</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                    </div>
+                </article>
+            `).join('');
+
+            select.innerHTML = `<option value="">-- Choose Dental Service / सुविधा चुनें --</option>` +
+                servicesData.map(s => `<option value="${s.titleEn}">${s.titleEn} (${s.titleHi})</option>`).join('');
+        }
+
+        // Preselect service in dropdown when clicking a service card
+        function preselectService(serviceName) {
+            const select = document.getElementById('service-select');
+            if (select) {
+                select.value = serviceName;
+            }
+        }
+
+        // Language Toggle Handler
+        function setLanguage(lang) {
+            document.body.setAttribute('data-lang', lang);
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                const isActive = btn.getAttribute('data-btn-lang') === lang;
+                if (isActive) {
+                    btn.className = 'lang-btn px-2.5 py-1.5 rounded-lg bg-clinic-600 text-white shadow-sm transition';
+                } else {
+                    btn.className = 'lang-btn px-2.5 py-1.5 rounded-lg text-slate-700 dark:text-slate-300 hover:text-clinic-700 dark:hover:text-white transition';
+                }
+            });
+        }
+
+        // Mobile Menu Toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('mobile-menu').classList.add('hidden');
+            });
+        });
+
+        // Appointment Form Submission -> Confirmation & WhatsApp Link
+        document.getElementById('booking-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('patient-name').value.trim();
+            const phone = document.getElementById('patient-phone').value.trim();
+            const service = document.getElementById('service-select').value;
+            const date = document.getElementById('preferred-date').value;
+            const time = document.getElementById('preferred-time').value;
+
+            const detailsEl = document.getElementById('confirmation-details');
+            detailsEl.textContent = `${name} (${phone}) — ${service} on ${date}, ${time}.`;
+
+            const message = `Hello Buddha Dental Clinic,%0A%0AI would like to book an appointment:%0A*Name:* ${encodeURIComponent(name)}%0A*Phone:* ${encodeURIComponent(phone)}%0A*Service:* ${encodeURIComponent(service)}%0A*Date:* ${encodeURIComponent(date)}%0A*Time:* ${encodeURIComponent(time)}`;
+            document.getElementById('whatsapp-booking-link').href = `https://wa.me/919335712945?text=${message}`;
+
+            const confirmationBox = document.getElementById('booking-confirmation');
+            confirmationBox.classList.remove('hidden');
+            confirmationBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+
+        // Set default date to today
+        const dateInput = document.getElementById('preferred-date');
+        if (dateInput) {
+            const today = new Date().toISOString().split('T')[0];
+            dateInput.value = today;
+            dateInput.min = today;
+        }
+
+        // Initialize
+        updateThemeIcon();
+        renderServices();
+    </script>
+</body>
+</html>
